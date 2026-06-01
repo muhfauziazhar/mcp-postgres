@@ -1,0 +1,56 @@
+{
+  "name": "@fauzitech/mcp-postgres",
+  "version": "0.1.0",
+  "description": "Safe, read-only-by-default Model Context Protocol (MCP) server for PostgreSQL. Let AI agents inspect and query your database without fear of destructive writes.",
+  "type": "module",
+  "bin": {
+    "mcp-postgres": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/guard.ts src/db.ts --format esm --dts --clean",
+    "dev": "tsup src/index.ts --format esm --watch",
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "postgres",
+    "postgresql",
+    "ai",
+    "llm",
+    "claude",
+    "cursor",
+    "database",
+    "read-only"
+  ],
+  "author": "Muhammad Fauzi Azhar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhfauziazhar/mcp-postgres.git"
+  },
+  "homepage": "https://github.com/muhfauziazhar/mcp-postgres#readme",
+  "bugs": {
+    "url": "https://github.com/muhfauziazhar/mcp-postgres/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "pg": "^8.21.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  }
+}
